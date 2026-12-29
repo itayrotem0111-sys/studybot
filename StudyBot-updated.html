@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StudyBot</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f8ff;color:#18324b;font-family:Arial,sans-serif}.wrap{max-width:720px;margin:auto;padding:22px 16px 40px}.hero{background:linear-gradient(135deg,#dff1ff,#f8fcff);border:1px solid #cfe8fb;border-radius:24px;padding:24px 20px;text-align:center}.logo{font-size:38px}.hero h1{margin:8px 0;color:#1678bd;font-size:30px}.hero p{margin:0;color:#55738b}.panel{background:white;border:1px solid #dceaf5;border-radius:20px;padding:18px;margin-top:16px;box-shadow:0 5px 18px #2347660b}h2{font-size:18px;margin:0 0 13px}.subjects{display:grid;grid-template-columns:1fr 1fr;gap:10px}.subject{border:1.5px solid #d8e8f5;background:#f8fbff;border-radius:14px;padding:15px 8px;font-size:16px;font-weight:bold;color:#24445e}.subject.active{border-color:#2695dc;background:#e7f5ff;color:#0877bb}.subject span{display:block;font-size:25px;margin-bottom:5px}label{display:block;font-weight:bold;margin:14px 0 7px}input,textarea,select{width:100%;border:1.5px solid #d5e4f0;border-radius:12px;padding:12px;font:inherit;background:#fbfdff;color:#18324b}textarea{min-height:115px;resize:vertical}.levels{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.level{padding:11px 4px;border:1.5px solid #d8e8f5;background:#f8fbff;border-radius:12px;font-weight:bold;color:#31516a}.level.active{background:#e7f5ff;border-color:#2695dc;color:#0877bb}.primary{width:100%;border:0;border-radius:14px;padding:15px;background:#168bd0;color:white;font-size:17px;font-weight:bold;margin-top:18px}.note{font-size:13px;color:#6a8295;line-height:1.5;margin-top:12px}.output{white-space:pre-wrap;line-height:1.7;background:#f7fbff;border:1px solid #dceaf5;border-radius:13px;padding:14px;margin-top:14px;display:none}.copy{border:1px solid #168bd0;color:#0877bb;background:white;border-radius:11px;padding:11px 14px;font-weight:bold;margin-top:10px;display:none}.quiz{display:none;margin-top:16px}.qhead{display:flex;justify-content:space-between;color:#5c7890;font-size:14px;margin-bottom:12px}.qtext{font-size:19px;font-weight:bold;line-height:1.5;margin:12px 0}.answers{display:grid;gap:9px}.written-answer{font-size:18px;text-align:center}.answer-hint{font-size:13px;color:#6a8295;margin-top:5px}.answer{width:100%;text-align:right;padding:13px;border:1.5px solid #d8e8f5;border-radius:12px;background:#f8fbff;color:#24445e;font:inherit}.answer.chosen{border-color:#168bd0;background:#e7f5ff}.feedback{display:none;padding:12px;border-radius:12px;margin-top:12px;line-height:1.5}.quizactions{display:flex;gap:8px}.quizactions button{flex:1}.secondary{border:1px solid #168bd0;border-radius:12px;padding:13px;background:white;color:#0877bb;font-weight:bold;margin-top:14px}.progress{height:7px;background:#e5eff7;border-radius:9px;overflow:hidden}.progress span{display:block;height:100%;background:#168bd0;width:0}@media(min-width:600px){.subjects{grid-template-columns:repeat(4,1fr)}}
+</style></head>
+<body><main class="wrap">
+<section class="hero"><div class="logo">📚🤖</div><h1>StudyBot</h1><p>לומדים חכם. מתרגלים ומתקדמים.</p></section>
+<section class="panel"><h2>1. בחר מקצוע</h2><div class="subjects" id="subjects">
+<button class="subject active" data-value="מתמטיקה"><span>➗</span>מתמטיקה</button><button class="subject" data-value="אנגלית"><span>🇬🇧</span>אנגלית</button><button class="subject" data-value="מדעים"><span>🧪</span>מדעים</button><button class="subject" data-value="פיזיקה"><span>⚛️</span>פיזיקה</button></div>
+<label for="topic">2. מה הנושא?</label><input id="topic" placeholder="לדוגמה: שברים, Present Simple, צפיפות...">
+<label for="material">אפשר להדביק כאן את חומר הלימוד</label><textarea id="material" placeholder="הדבק כאן סיכום, חומר מהמחברת או טקסט מהשיעור..."></textarea>
+<label>3. בחר רמה</label><div class="levels" id="levels"><button class="level" data-value="קלה">קלה</button><button class="level active" data-value="בינונית">בינונית</button><button class="level" data-value="קשה">קשה</button><button class="level" data-value="אתגר">אתגר</button></div>
+<label for="count">כמה שאלות תרצה במבחן?</label><select id="count"><option value="5">5 שאלות</option><option value="10" selected>10 שאלות</option><option value="15">15 שאלות</option><option value="20">20 שאלות</option><option value="25">25 שאלות</option><option value="30">30 שאלות</option><option value="regular">מבחן רגיל – כל השאלות במאגר</option></select>
+<button class="primary" id="start">🚀 התחל מבחן</button>
+<p class="note">כשמדביקים חומר לימוד, האפליקציה יוצרת ממנו שאלות זיהוי משפטים והשלמת מילים, ומנסה להציג שאלות שלא הופיעו במבחנים האחרונים גם אחרי סגירת האפליקציה. זה עדיין לא מחליף AI: כדי ליצור תרגילים מתמטיים חדשים והבנה אמיתית של כל נושא צריך חיבור AI.</p>
+<div class="quiz" id="quiz"><div class="qhead"><span id="qnumber"></span><span id="qscore"></span></div><div class="progress"><span id="bar"></span></div><div class="qtext" id="qtext"></div><div class="answers" id="answers"></div><div class="feedback" id="feedback"></div><div class="quizactions"><button class="primary" id="next" disabled>השאלה הבאה</button></div></div><div class="output" id="result"></div>
+</section></main>
+<script>
+let subject='מתמטיקה',level='בינונית',questions=[],index=0,score=0,selected=null,answered=false;
+document.querySelectorAll('.subject').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.subject').forEach(x=>x.classList.remove('active'));b.classList.add('active');subject=b.dataset.value;updateCountOptions();}));
+document.querySelectorAll('.level').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.level').forEach(x=>x.classList.remove('active'));b.classList.add('active');level=b.dataset.value;}));
+const banks={
+'מתמטיקה':[
+{q:'חשב: 36 + 47',answer:83,e:'36 + 47 = 83.'},
+{q:'חשב: 120 − 58',answer:62,e:'120 − 58 = 62.'},
+{q:'חשב: 14 × 6',answer:84,e:'14 כפול 6 שווה 84.'},
+{q:'חשב: 144 ÷ 12',answer:12,e:'144 חלקי 12 שווה 12.'},
+{q:'כמה הם 3/4 מתוך 20?',answer:15,e:'מחלקים 20 ל־4 ומכפילים ב־3: התשובה 15.'},
+{q:'פתור: 5x + 3 = 23. מהו x?',answer:4,e:'מחסרים 3 ומקבלים 5x=20, לכן x=4.'},
+{q:'מהו שטח מלבן שאורכו 8 ס״מ ורוחבו 3 ס״מ? (בסמ״ר)',answer:24,e:'שטח מלבן = אורך כפול רוחב: 8×3=24 סמ״ר.'},
+{q:'כמה הם 2 בחזקת 5?',answer:32,e:'2×2×2×2×2 = 32.'},
+{q:'במשולש שתי זוויות הן 55° ו־65°. מה גודל הזווית השלישית?',answer:60,e:'סכום זוויות במשולש הוא 180°: 180−55−65=60°.'},
+{q:'חשב: 7² + 3',answer:52,e:'7² = 49, ועוד 3 שווה 52.'},
+{q:'פתור: 3x = 27. מהו x?',answer:9,e:'מחלקים את שני האגפים ב־3 ומקבלים x=9.'},
+{q:'מהו היקף ריבוע שאורך צלעו 9 ס״מ?',answer:36,e:'היקף ריבוע הוא 4 כפול אורך הצלע: 4×9=36 ס״מ.'},
+{q:'חשב: 2.5 + 1.75',answer:4.25,e:'2.5 + 1.75 = 4.25.'},
+{q:'כמה הם 15% מתוך 200?',answer:30,e:'10% הם 20 ו־5% הם 10, לכן 15% הם 30.'},
+{q:'פתור: 2x + 8 = 20. מהו x?',answer:6,e:'מחסרים 8: 2x=12. מחלקים ב־2: x=6.'},
+{q:'מהו שטח משולש שבסיסו 10 ס״מ וגובהו 6 ס״מ? (בסמ״ר)',answer:30,e:'שטח משולש = בסיס כפול גובה חלקי 2: 10×6÷2=30.'},
+{q:'חשב: 3 × (8 + 4)',answer:36,e:'קודם סוגריים: 8+4=12, ואז 3×12=36.'},
+{q:'מהו המספר החסר? 6, 12, 18, __, 30',answer:24,e:'בכל פעם מוסיפים 6, לכן המספר החסר הוא 24.'},
+{q:'חשב: 5/8 מתוך 40',answer:25,e:'40÷8=5, ואז 5×5=25.'},
+{q:'פתור: 4x − 7 = 21. מהו x?',answer:7,e:'מוסיפים 7: 4x=28. מחלקים ב־4: x=7.'}
+],
+'אנגלית':[
+{q:'Choose the correct sentence:',a:['She go to school every day.','She goes to school every day.','She going to school every day.','She gone to school every day.'],c:1,e:'ב־Present Simple עם she מוסיפים בדרך כלל s לפועל: goes.'},
+{q:'What does “opportunity” mean?',a:['תחרות','הזדמנות','קהל','הופעה'],c:1,e:'Opportunity פירושו הזדמנות.'},
+{q:'Complete: They ___ football on Fridays.',a:['plays','playing','play','is play'],c:2,e:'עם They משתמשים בצורת הבסיס: play.'},
+{q:'What is the opposite of “difficult”?',a:['Popular','Easy','Prepared','Personal'],c:1,e:'Easy פירושו קל, ההפך מ־difficult.'},
+{q:'Complete: I am ___ for the test.',a:['prepare','prepared','prepares','preparing to'],c:1,e:'הביטוי הנכון כאן הוא I am prepared – אני מוכן.'}
+],
+'מדעים':[
+{q:'איזה גז נמצא בכמות הגדולה ביותר באוויר?',a:['חמצן','פחמן דו־חמצני','חנקן','מימן'],c:2,e:'כ־78% מהאוויר הוא חנקן.'},
+{q:'מהי צפיפות?',a:['מסה ליחידת נפח','נפח כפול זמן','משקל ליחידת שטח','טמפרטורה של חומר'],c:0,e:'צפיפות היא היחס בין המסה לנפח.'},
+{q:'איזה מעבר מצב צבירה הוא מנוזל לגז?',a:['התכה','התעבות','אידוי','התמצקות'],c:2,e:'אידוי הוא מעבר מנוזל לגז.'},
+{q:'מה קורה לחומר בזמן התמצקות?',a:['הופך ממוצק לנוזל','הופך מנוזל למוצק','הופך מגז לנוזל','הופך ממוצק לגז'],c:1,e:'התמצקות היא מעבר מנוזל למוצק.'},
+{q:'מהי יחידת נפח מקובלת?',a:['קילוגרם','שנייה','סמ״ק','מטר לשנייה'],c:2,e:'סמ״ק (סנטימטר מעוקב) היא יחידת נפח.'}
+],
+'פיזיקה':[
+{q:'מהי יחידת המידה של מהירות במערכת SI?',a:['קילוגרם','מטר לשנייה','ניוטון','מטר רבוע'],c:1,e:'מהירות נמדדת במטר לשנייה (m/s).'},
+{q:'מהו כוח?',a:['דחיפה או משיכה','כמות החומר','המרחק שעוברים','משך הזמן'],c:0,e:'כוח הוא פעולה של דחיפה או משיכה.'},
+{q:'מהו כוח הכבידה בקרבת כדור הארץ עושה?',a:['דוחף עצמים למעלה','מושך עצמים לכיוון כדור הארץ','מבטל מסה','מונע תנועה'],c:1,e:'כוח הכבידה מושך עצמים לכיוון כדור הארץ.'},
+{q:'אם גוף עבר 100 מטר ב־20 שניות, מה מהירותו הממוצעת?',a:['2 מטר לשנייה','5 מטר לשנייה','20 מטר לשנייה','80 מטר לשנייה'],c:1,e:'מהירות = דרך חלקי זמן: 100÷20=5 מטר לשנייה.'},
+{q:'איזו אנרגיה יש לגוף בגלל תנועתו?',a:['אנרגיית גובה','אנרגיה כימית','אנרגיה קינטית','אנרגיה חשמלית'],c:2,e:'אנרגיה קינטית היא אנרגיית תנועה.'}
+]};
+function updateCountOptions(){const sel=document.getElementById('count');const current=sel.value;sel.value=[...sel.options].some(o=>o.value===current)?current:'10';}
+function shuffle(arr){return arr.map(x=>({x,r:Math.random()})).sort((a,b)=>a.r-b.r).map(o=>o.x)}
+function questionsFromMaterial(raw){
+ const sentences=[...new Set(raw.split(/[\n.!?。؛]+/).map(x=>x.trim()).filter(x=>x.length>=12))];
+ if(sentences.length<2)return [];
+ const words=[...new Set((raw.match(/[A-Za-zא-ת0-9]+(?:[׳״'-][A-Za-zא-ת0-9]+)*/g)||[]).filter(w=>w.length>=2))];
+ let made=[];
+ sentences.forEach(sentence=>{
+   const others=shuffle(sentences.filter(x=>x!==sentence));
+   const opts=shuffle([sentence,...others.slice(0,3)]);
+   made.push({q:'איזה משפט מופיע בחומר הלימוד שהדבקת?',a:opts,c:opts.indexOf(sentence),e:'המשפט מופיע בחומר שהדבקת.'});
+   const tokens=sentence.match(/[A-Za-zא-ת0-9]+(?:[׳״'-][A-Za-zא-ת0-9]+)*/g)||[];
+   const candidates=tokens.filter(w=>w.length>=3 && !/^(של|את|על|עם|הוא|היא|הם|הן|אבל|לכן|כדי|כאשר|אשר|this|that|with|from|have|has)$/i.test(w));
+   if(candidates.length){
+     const answer=candidates[Math.floor(Math.random()*candidates.length)];
+     const masked=sentence.replace(answer,'_____');
+     const distractors=shuffle(words.filter(w=>w.toLowerCase()!==answer.toLowerCase())).slice(0,3);
+     if(distractors.length===3){const options=shuffle([answer,...distractors]);made.push({q:'השלם לפי חומר הלימוד: '+masked,a:options,c:options.indexOf(answer),e:`המילה החסרה היא "${answer}", כפי שמופיע בחומר שהדבקת.`});}
+   }
+ });
+ return shuffle(made);
+}
+function stableQuestionKey(q){return (q.q||'')+'|'+(q.a?q.a.join('|'):q.answer);}
+function chooseFreshQuestions(bank,amount,subjectName,materialText){
+ const key='studybot_recent_'+subjectName+'_'+(materialText||'').slice(0,500);
+ let history=[];try{history=JSON.parse(localStorage.getItem(key)||'[]');}catch(e){}
+ const fresh=shuffle(bank.filter(q=>!history.includes(stableQuestionKey(q))));
+ const old=shuffle(bank.filter(q=>history.includes(stableQuestionKey(q))));
+ const picked=[...fresh,...old].slice(0,Math.min(amount,bank.length));
+ const signatures=picked.map(stableQuestionKey);
+ try{localStorage.setItem(key,JSON.stringify([...signatures,...history].slice(0,Math.max(30,amount*2))));}catch(e){}
+ return shuffle(picked);
+}
+function showQuestion(){let q=questions[index];selected=null;answered=false;document.getElementById('qnumber').textContent=`שאלה ${index+1} מתוך ${questions.length}`;document.getElementById('qscore').textContent=`ניקוד: ${score}`;document.getElementById('bar').style.width=(index/questions.length*100)+'%';document.getElementById('qtext').textContent=q.q;let box=document.getElementById('answers');box.innerHTML='';if(q.a){q.a.forEach((a,i)=>{let b=document.createElement('button');b.className='answer';b.textContent=a;b.onclick=()=>{if(answered)return;selected=i;document.querySelectorAll('.answer').forEach(x=>x.classList.remove('chosen'));b.classList.add('chosen');document.getElementById('next').disabled=false;};box.appendChild(b)});}else if(subject==='מתמטיקה'){let inp=document.createElement('input');inp.className='written-answer';inp.type='number';inp.step='any';inp.inputMode='decimal';inp.placeholder='כתוב כאן את התשובה';inp.setAttribute('aria-label','התשובה שלך');inp.oninput=()=>{selected=inp.value.trim()===''?null:Number(inp.value);document.getElementById('next').disabled=selected===null||!Number.isFinite(selected)};box.appendChild(inp);let hint=document.createElement('div');hint.className='answer-hint';hint.textContent='הקלד את התשובה המספרית ואז לחץ על בדיקת תשובה.';box.appendChild(hint);}document.getElementById('feedback').style.display='none';document.getElementById('next').textContent=index===questions.length-1?'סיום מבחן':'בדיקת תשובה והמשך';document.getElementById('next').disabled=true;}
+document.getElementById('start').onclick=()=>{let topic=document.getElementById('topic').value.trim(),material=document.getElementById('material').value.trim();if(!topic&&!material){alert('כתוב נושא או הדבק חומר לימוד כדי להתחיל.');return;}let choice=document.getElementById('count').value;let bank=material?questionsFromMaterial(material):[];
+if(material && bank.length===0){alert('לא הצלחתי לזהות מספיק משפטים בחומר. הדבק סיכום עם כמה משפטים מלאים. לא אחליף את החומר שלך בשאלות ממקצוע אחר.');return;}
+if(bank.length){if(level==='קשה'||level==='אתגר')bank=bank.slice().reverse();let amount=choice==='regular'?bank.length:(Number(choice)||10);questions=chooseFreshQuestions(bank,amount,subject,material);if(questions.length<amount)alert(`מהחומר הזה אפשר ליצור כרגע ${questions.length} שאלות שונות. כדי לקבל יותר שאלות צריך להוסיף עוד חומר.`);}
+else{bank=shuffle([...banks[subject]]);if(level==='קשה'||level==='אתגר')bank=bank.slice().reverse();let amount=choice==='regular'?bank.length:(Number(choice)||10);questions=chooseFreshQuestions(bank,amount,subject,topic);if(questions.length<amount)alert(`במאגר ההדגמה של ${subject} יש כרגע ${questions.length} שאלות בלבד. כדי לקבל את הכמות שבחרת צריך להוסיף חומר לימוד או לחבר AI.`);}
+index=0;score=0;document.getElementById('quiz').style.display='block';document.getElementById('result').style.display='none';showQuestion();document.getElementById('quiz').scrollIntoView({behavior:'smooth',block:'start'});};
+document.getElementById('next').onclick=()=>{if(!answered){answered=true;let q=questions[index],ok=q.a?selected===q.c:Math.abs(selected-q.answer)<1e-9;if(ok)score++;let f=document.getElementById('feedback');f.style.display='block';f.style.background=ok?'#eaf8ef':'#fff3e9';f.style.color='#24445e';f.textContent=(ok?'נכון מאוד! ':'לא מדויק. ')+q.e;document.getElementById('next').textContent=index===questions.length-1?'הצג ציון':'המשך לשאלה הבאה';document.getElementById('qscore').textContent=`ניקוד: ${score}`;return;}if(index<questions.length-1){index++;showQuestion();}else{document.getElementById('quiz').style.display='none';let pct=Math.round(score/questions.length*100),r=document.getElementById('result');r.style.display='block';r.textContent=`סיימת את המבחן!\n\nהציון שלך: ${pct} מתוך 100\nענית נכון על ${score} מתוך ${questions.length} שאלות.\n\n${pct>=90?'מצוין!':pct>=70?'עבודה טובה!':'כדאי לעבור שוב על החומר ולתרגל.'}`;r.scrollIntoView({behavior:'smooth'});}};
+</script></body></html>
